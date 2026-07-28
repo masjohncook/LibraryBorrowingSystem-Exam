@@ -103,7 +103,7 @@ public class BookFXController {
     public void initialize() {
         colBookId.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getBookId()));
         colTitle .setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTitle()));
-        colAuthor.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAuthor()));
+        colAuthor.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().author));
         colGenre .setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getGenre()));
         // Status has no direct getter, so we convert the boolean isAvailable() to a label
         colStatus.setCellValueFactory(d ->
@@ -190,7 +190,7 @@ public class BookFXController {
             String author = tfAuthor.getText().trim();
             String genre  = tfGenre.getText().trim();
             if (id.isEmpty() || title.isEmpty() || author.isEmpty()) return null;
-            return service.addBook(id, title, author, genre.isEmpty() ? "General" : genre);
+            return service.addBook(id, title, genre.isEmpty() ? "General" : genre, author);
         });
 
         // showAndWait blocks until the dialog is closed, then runs the lambda

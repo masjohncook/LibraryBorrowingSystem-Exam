@@ -51,8 +51,7 @@ public class Multimedia extends LibraryItem {
         return initial;
     }
 
-    @Override
-    public String getInfo() {
+    public String getinfo() {
         String status = available ? "Available" : "Borrowed";
         return "[" + itemId + "] \"" + title + "\""
                 + " | Type: " + type
